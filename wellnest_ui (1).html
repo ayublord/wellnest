@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f8f1">
+<title>Wellnest — feel good, every day</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{
+ --bg:#f7f8f1;--paper:#fffefa;--ink:#1e382d;--muted:#7d8d80;--green:#245d46;
+ --green2:#34765a;--sage:#e9eee2;--sage2:#dce7d4;--lime:#d9f27d;--line:#e9ede4;
+ --shadow:0 12px 35px rgba(35,70,51,.08);--radius:24px;
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#e9eee6;color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}
+.app{width:min(100%,480px);min-height:100vh;margin:0 auto;background:var(--bg);position:relative;overflow:hidden;padding-bottom:96px;box-shadow:0 0 70px #173c2517}
+.status{height:35px;padding:10px 25px 0;display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;letter-spacing:.2px}
+.status-icons{display:flex;gap:7px;align-items:center}
+.topbar{padding:16px 23px 12px;display:flex;justify-content:space-between;align-items:center}
+.brand{font:800 22px Manrope,sans-serif;letter-spacing:-1.2px}.brand span{color:#7e9c79}
+.avatar,.icon-btn{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line);color:var(--ink);font-size:18px}
+.screen{display:none;padding:8px 23px 18px;animation:fade .28s ease}.screen.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:1.1px;color:#78897b;text-transform:uppercase}
+h1,h2,h3,p{margin-top:0}
+h1{font:800 27px/1.17 Manrope,sans-serif;letter-spacing:-1.1px;margin:6px 0 7px}
+h2{font:800 18px Manrope,sans-serif;letter-spacing:-.5px;margin:0}
+h3{font:700 15px Manrope,sans-serif;margin:0}
+.sub{color:var(--muted);font-size:13px;line-height:1.45;margin:0}
+.heading-row{display:flex;justify-content:space-between;align-items:center;margin:25px 0 13px}
+.text-link{border:0;background:none;color:var(--green);font-size:12px;font-weight:800;padding:6px 0}
+.hero{height:225px;border-radius:26px;overflow:hidden;position:relative;margin:18px 0 23px;background:#c8b99b;box-shadow:var(--shadow)}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(12,35,25,.82),rgba(12,35,25,.05) 72%),linear-gradient(90deg,rgba(17,37,27,.15),transparent)}
+.hero-content{position:absolute;z-index:1;left:19px;right:18px;bottom:17px;color:#fff}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:30px;padding:7px 11px;background:#e9f2cf;color:#3a5d3d;font-size:9px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
+.hero h2{font-size:25px;margin:10px 0 4px;letter-spacing:-.8px}
+.hero-meta{font-size:11px;color:#f1f2e8}
+.play{position:absolute;right:17px;bottom:17px;z-index:2;width:46px;height:46px;border:0;border-radius:50%;background:var(--lime);color:#254b38;font-size:17px;box-shadow:0 5px 20px #0003}
+.momentum{border-radius:23px;padding:19px 19px 16px;background:linear-gradient(135deg,#22583f,#2d6b4d 70%,#46785b);color:#fff;box-shadow:0 12px 25px #245d4620}
+.momentum-top{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#edf5e9}
+.streak{background:var(--lime);color:#38533a;padding:7px 10px;border-radius:30px;font-size:10px;font-weight:800}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:19px 0 15px}
+.metric strong{display:block;font:800 22px Manrope,sans-serif;letter-spacing:-.8px}.metric span{display:block;font-size:10px;color:#c7d8cb;margin-top:2px}
+.bar{height:5px;border-radius:8px;background:#ffffff35;overflow:hidden}.bar i{display:block;height:100%;background:var(--lime);border-radius:8px}
+.card{background:var(--paper);border:1px solid #edf0e8;border-radius:22px;padding:15px;box-shadow:0 5px 18px rgba(37,70,49,.035)}
+.feature-row{display:flex;align-items:center;gap:12px}
+.thumb{width:74px;height:74px;flex:none;border-radius:16px;object-fit:cover;background:var(--sage)}
+.feature-copy{min-width:0;flex:1}.feature-copy h3{margin:7px 0 5px}.tiny{font-size:10px;color:var(--muted)}
+.water-card{background:#e9efdf;border-radius:22px;padding:17px 17px 14px;margin-top:14px}
+.water-top{display:flex;justify-content:space-between;align-items:center}
+.water-glasses{display:flex;gap:7px;margin-top:15px}
+.glass{flex:1;height:32px;border:1.5px solid #a7b9a2;border-radius:5px 5px 9px 9px;background:linear-gradient(to top,#39785a 0 55%,transparent 55%);clip-path:polygon(8% 0,92% 0,82% 100%,18% 100%);opacity:.95}
+.glass.empty{background:transparent;opacity:.7}
+.small-btn{border:0;border-radius:12px;padding:10px 13px;background:var(--green);color:#fff;font-size:11px;font-weight:800}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,480px);height:82px;padding:10px 10px 17px;background:#fffefa;border-top:1px solid #e9ede5;display:grid;grid-template-columns:repeat(4,1fr);z-index:10}
+.nav button{border:0;background:none;color:#94a096;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:10px;font-weight:600}
+.nav button b{font-size:20px;font-weight:500;line-height:1}.nav button.active{color:var(--green);font-weight:800}.nav button.active b{transform:translateY(-1px)}
+/* move */
+.page-title{margin:7px 0 17px}
+.move-hero{height:205px;margin:0 0 15px}
+.move-hero h2{font-size:27px}
+.tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px}
+.tag{background:#e9eee2;color:#4e6653;border-radius:30px;padding:7px 10px;font-size:10px;font-weight:700}
+.session-head{display:flex;justify-content:space-between;align-items:center;margin:24px 0 12px}
+.session-note{padding:12px 13px;border-radius:14px;background:#eaf0e3;margin-bottom:10px}
+.exercise{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}
+.exercise:last-child{border:0}.num{width:35px;height:35px;border-radius:12px;background:#eaf0e3;display:grid;place-items:center;color:#54775a;font-size:11px;font-weight:800}
+.exercise-copy{flex:1}.exercise-copy strong{font-size:12px;display:block}.exercise-copy span{font-size:10px;color:var(--muted)}
+.reps{font-size:10px;color:var(--green);font-weight:800}
+.primary{width:100%;border:0;border-radius:15px;background:linear-gradient(110deg,#245d46,#34765a);color:white;padding:16px;font-weight:800;font-size:13px;box-shadow:0 8px 20px #245d4620}
+.center-note{text-align:center;font-size:10px;color:#91a093;margin:9px 0 0}
+/* food */
+.search{height:48px;background:#fff;border:1px solid var(--line);border-radius:15px;display:flex;align-items:center;gap:10px;padding:0 14px;margin:20px 0 13px}
+.search span{font-size:18px;color:#7f9282}.search input{border:0;outline:0;min-width:0;flex:1;font-size:12px;color:var(--ink);background:transparent}
+.filters{display:flex;gap:8px;overflow:auto;padding:0 0 4px;scrollbar-width:none}.filters button{white-space:nowrap;border:0;border-radius:30px;padding:9px 15px;background:#e9eee4;color:#718174;font-size:10px;font-weight:800}.filters button.selected{background:var(--green);color:#fff}
+.food-feature{margin-top:20px;padding:0;overflow:hidden}.food-feature img{width:100%;height:190px;object-fit:cover;display:block}.food-feature-copy{padding:14px 16px 16px}
+.food-meta{display:flex;gap:12px;align-items:center;margin-top:8px;font-size:10px;color:var(--muted)}
+.food-list{display:grid;gap:10px}.food-item{display:flex;align-items:center;gap:11px;padding:10px;background:#fff;border-radius:17px;border:1px solid var(--line)}
+.food-item img{width:66px;height:66px;object-fit:cover;border-radius:13px}.food-item .feature-copy h3{font-size:12px;margin:5px 0}
+.nourish{margin-top:14px;padding:14px 15px;background:#e9efdf;border-radius:16px}.nourish strong{font-size:11px}.nourish p{font-size:10px;color:#778777;margin:5px 0 0}
+/* detail overlay */
+.overlay{position:fixed;inset:0;background:#13251dcc;z-index:30;display:none;align-items:flex-end;justify-content:center;padding:0}.overlay.open{display:flex}
+.sheet{width:min(100%,480px);max-height:92vh;overflow:auto;background:var(--bg);border-radius:28px 28px 0 0;padding:13px 22px 30px;animation:up .25s ease}
+@keyframes up{from{transform:translateY(35px);opacity:.5}to{transform:none;opacity:1}}
+.handle{height:4px;width:40px;border-radius:4px;background:#cbd5c9;margin:0 auto 16px}
+.sheet img{width:100%;height:190px;object-fit:cover;border-radius:20px}
+.sheet h2{font-size:25px;margin:14px 0 7px}.sheet h3{margin:22px 0 12px}
+.ingredient{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:12px}.ingredient input{accent-color:var(--green);width:17px;height:17px}
+.step{display:flex;gap:11px;margin:12px 0}.step b{width:25px;height:25px;flex:none;border-radius:50%;display:grid;place-items:center;background:#e5ecd9;color:#456b4b;font-size:11px}.step p{font-size:11px;color:#778579;line-height:1.5;margin:3px 0}
+.close{float:right;border:0;background:#e9eee4;width:34px;height:34px;border-radius:50%;font-size:17px;color:var(--ink)}
+/* progress */
+.progress-hero{background:linear-gradient(140deg,#20563f,#397354);color:white;border-radius:24px;padding:22px;margin:20px 0}
+.progress-hero h2{font-size:29px;margin:8px 0}.progress-hero p{font-size:11px;color:#d2e0d3;margin:0}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:18px}.day{border-radius:14px;background:#e9eee3;text-align:center;padding:10px 0;font-size:9px;color:#7b8b7c}.day strong{display:block;font-size:12px;color:var(--ink);margin-top:7px}.day.done{background:#dce9cf;color:#4c7651}.day.today{background:var(--green);color:white}.day.today strong{color:white}
+.progress-stat{display:grid;grid-template-columns:1fr 1fr;gap:10px}.progress-stat .card strong{font:800 23px Manrope;display:block;margin:9px 0 3px}
+@media(min-width:700px){body{padding:20px 0}.app{border-radius:34px;min-height:calc(100vh - 40px)}.nav{bottom:20px;border-radius:0 0 34px 34px}.overlay{align-items:center}.sheet{border-radius:28px;max-height:85vh}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="status"><span>9:41</span><span class="status-icons">▮▮▮　▰</span></div>
+  <header class="topbar">
+    <div class="brand">wellnest<span>.</span></div>
+    <button class="avatar" aria-label="Profile" onclick="showScreen('progress')">◉</button>
+  </header>
+
+  <main>
+    <!-- TODAY -->
+    <section class="screen active" id="today">
+      <div class="eyebrow">WELLNEST / MON, 24 JUN</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:5px">
+        <h1 style="font-size:25px;margin:0">A little better,<br>every day.</h1>
+        <button class="icon-btn" aria-label="Notifications">♧</button>
+      </div>
+      <div class="momentum" style="margin-top:19px">
+        <div class="momentum-top"><span>You're showing up. Keep going!</span><span class="streak">3 day streak</span></div>
+        <div class="metrics">
+          <div class="metric"><strong>4,280</strong><span>of 6,000 steps</span></div>
+          <div class="metric"><strong>18</strong><span>active minutes</span></div>
+          <div class="metric"><strong>320</strong><span>kcal burned</span></div>
+        </div>
+        <div class="bar"><i style="width:71%"></i></div>
+      </div>
+
+      <div class="heading-row"><h2>Made for your momentum</h2><button class="text-link" onclick="showScreen('move')">View plan</button></div>
+      <div class="hero">
+        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1000&q=85" alt="Woman doing a mindful fitness stretch">
+        <div class="hero-content"><span class="pill">Today's pick</span><h2>Full body flow</h2><div class="hero-meta">20 min&nbsp; · &nbsp;Beginner&nbsp; · &nbsp;No equipment</div></div>
+        <button class="play" aria-label="Start workout" onclick="showScreen('move')">▶</button>
+      </div>
+
+      <div class="heading-row"><h2>Fuel your feel-good</h2><button class="text-link" onclick="showScreen('food')">Explore</button></div>
+      <div class="card feature-row" onclick="openRecipe('green')" style="cursor:pointer">
+        <img class="thumb" src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=300&q=85" alt="Green goddess bowl">
+        <div class="feature-copy"><span class="eyebrow">LUNCH INSPIRATION</span><h3>Green goddess bowl</h3><div class="tiny">20 min&nbsp; · &nbsp;420 kcal</div></div>
+        <span style="font-size:20px;color:#63836a">›</span>
+      </div>
+      <div class="water-card">
+        <div class="water-top"><div><h3 style="font-size:12px">A little sip goes a long way</h3><div class="tiny" id="water-label">3 / 8 glasses</div></div><button class="small-btn" onclick="addWater()">+ Add water</button></div>
+        <div class="water-glasses" id="glasses">
+          <span class="glass"></span><span class="glass"></span><span class="glass"></span><span class="glass empty"></span><span class="glass empty"></span><span class="glass empty"></span><span class="glass empty"></span><span class="glass empty"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOVE -->
+    <section class="screen" id="move">
+      <div class="page-title"><div class="eyebrow">MOVE WITH INTENTION</div><h1>Your daily movement</h1><p class="sub">Find your rhythm. Build strength at your pace.</p></div>
+      <div class="hero move-hero">
+        <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=1000&q=85" alt="Fitness movement">
+        <div class="hero-content"><span class="pill">Feel-good fitness</span><h2>Full body flow</h2><div class="hero-meta">Build strength. Find your energy.</div></div>
+      </div>
+      <div class="tags"><span class="tag">20 minutes</span><span class="tag">Beginner</span><span class="tag">No equipment</span></div>
+      <div class="session-head"><h2>Your session</h2><span class="tiny" style="color:var(--green);font-weight:800">4 exercises</span></div>
+      <div class="session-note"><strong style="font-size:11px">Move at your own pace</strong><div class="tiny" style="margin-top:4px">2 rounds · 30 sec rest between exercises</div></div>
+      <div class="exercise"><div class="num">01</div><div class="exercise-copy"><strong>Bodyweight squats</strong><span>Hips back, chest tall.</span></div><span class="reps">12 reps</span></div>
+      <div class="exercise"><div class="num">02</div><div class="exercise-copy"><strong>Incline push-ups</strong><span>Use a sturdy bench or wall.</span></div><span class="reps">10 reps</span></div>
+      <div class="exercise"><div class="num">03</div><div class="exercise-copy"><strong>Alternating lunges</strong><span>Step back and lower gently.</span></div><span class="reps">10 each side</span></div>
+      <div class="exercise"><div class="num">04</div><div class="exercise-copy"><strong>Forearm plank</strong><span>Keep your body in one line.</span></div><span class="reps">30 sec</span></div>
+      <p class="tiny" style="margin:15px 0 10px">Start with a gentle 3-minute warm-up.</p>
+      <button class="primary" id="workout-button" onclick="toggleWorkout()">▶ &nbsp; Let's get moving</button>
+      <p class="center-note">Listen to your body. Take breaks when you need to.</p>
+    </section>
+
+    <!-- EAT WELL -->
+    <section class="screen" id="food">
+      <div class="eyebrow">NOURISH YOURSELF</div><h1>Good food. Good mood.</h1>
+      <div class="search"><span>⌕</span><input id="recipe-search" placeholder="What sounds good today?" oninput="filterRecipes()"><span>☷</span></div>
+      <div class="filters" id="filters">
+        <button class="selected" onclick="chooseFilter(this,'all')">For you</button><button onclick="chooseFilter(this,'Breakfast')">Breakfast</button><button onclick="chooseFilter(this,'Lunch')">Lunch</button><button onclick="chooseFilter(this,'Dinner')">Dinner</button>
+      </div>
+      <div class="heading-row"><h2>Fresh pick for you</h2><button class="text-link" onclick="filterRecipes()">See all</button></div>
+      <div class="card food-feature" onclick="openRecipe('green')" style="cursor:pointer">
+        <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=85" alt="Green goddess bowl">
+        <div class="food-feature-copy"><div style="display:flex;justify-content:space-between;align-items:center"><h3>Green goddess bowl</h3><button class="icon-btn" style="width:34px;height:34px" onclick="event.stopPropagation();this.textContent=this.textContent==='♡'?'♥':'♡'">♡</button></div><div class="food-meta"><span>20 min</span><span>·</span><span>420 kcal</span><span class="pill" style="padding:5px 8px;font-size:8px">High fiber</span></div></div>
+      </div>
+      <div class="heading-row"><h2>Big goodness, little effort</h2><span class="tiny">Simple ideas</span></div>
+      <div class="food-list" id="food-list">
+        <div class="food-item" data-category="Breakfast" data-name="Berry overnight oats" onclick="openRecipe('oats')"><img src="https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=300&q=85" alt="Berry overnight oats"><div class="feature-copy"><span class="eyebrow">BREAKFAST</span><h3>Berry overnight oats</h3><span class="tiny">5 min · 310 kcal</span></div><b style="color:#63836a">›</b></div>
+        <div class="food-item" data-category="Dinner" data-name="Lemon salmon plate" onclick="openRecipe('salmon')"><img src="https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=300&q=85" alt="Salmon plate"><div class="feature-copy"><span class="eyebrow">DINNER</span><h3>Lemon salmon plate</h3><span class="tiny">25 min · 480 kcal</span></div><b style="color:#63836a">›</b></div>
+        <div class="food-item" data-category="Lunch" data-name="Green goddess bowl" onclick="openRecipe('green')"><img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=300&q=85" alt="Green bowl"><div class="feature-copy"><span class="eyebrow">LUNCH</span><h3>Green goddess bowl</h3><span class="tiny">20 min · 420 kcal</span></div><b style="color:#63836a">›</b></div>
+      </div>
+      <div class="nourish"><strong>Nourish, don't restrict.</strong><p>Simple ingredients. A healthier relationship with food.</p></div>
+    </section>
+
+    <!-- PROGRESS -->
+    <section class="screen" id="progress">
+      <div class="eyebrow">YOUR JOURNEY, YOUR PACE</div><h1>Look how far you've come.</h1><p class="sub">Consistency is built one day at a time.</p>
+      <div class="progress-hero"><span class="eyebrow" style="color:#d5e4d5">THIS WEEK</span><h2>3 day streak ✦</h2><p>You're building a routine that works for you.</p>
+        <div class="week"><div class="day done">M<strong>✓</strong></div><div class="day done">T<strong>✓</strong></div><div class="day done">W<strong>✓</strong></div><div class="day today">T<strong>•</strong></div><div class="day">F<strong>–</strong></div><div class="day">S<strong>–</strong></div><div class="day">S<strong>–</strong></div></div>
+      </div>
+      <div class="heading-row"><h2>Your activity</h2><span class="tiny">This week</span></div>
+      <div class="progress-stat"><div class="card"><span class="eyebrow">TOTAL STEPS</span><strong>21,450</strong><span class="tiny">Across 4 active days</span></div><div class="card"><span class="eyebrow">ACTIVE TIME</span><strong>96 min</strong><span class="tiny">Movement adds up</span></div><div class="card"><span class="eyebrow">WORKOUTS</span><strong>4</strong><span class="tiny">Sessions completed</span></div><div class="card"><span class="eyebrow">WATER</span><strong>6.2 L</strong><span class="tiny">Weekly total</span></div></div>
+      <div class="heading-row"><h2>Your milestones</h2></div>
+      <div class="card feature-row"><div class="num" style="width:45px;height:45px;font-size:19px">✦</div><div class="feature-copy"><h3>First steps</h3><span class="tiny">Your journey has begun.</span></div><span class="pill">Unlocked</span></div>
+    </section>
+  </main>
+
+  <nav class="nav">
+    <button class="active" data-screen="today" onclick="showScreen('today',this)"><b>⌂</b>Today</button>
+    <button data-screen="move" onclick="showScreen('move',this)"><b>⌁</b>Move</button>
+    <button data-screen="food" onclick="showScreen('food',this)"><b>♜</b>Eat well</button>
+    <button data-screen="progress" onclick="showScreen('progress',this)"><b>▥</b>Progress</button>
+  </nav>
+</div>
+
+<div class="overlay" id="recipe-overlay" onclick="if(event.target===this)closeRecipe()">
+  <div class="sheet">
+    <div class="handle"></div><button class="close" onclick="closeRecipe()">×</button>
+    <img id="detail-image" src="" alt="Recipe">
+    <span class="pill" id="detail-category" style="margin-top:14px">PLANT POWERED</span>
+    <h2 id="detail-title">Green goddess bowl</h2><p class="sub" id="detail-description">A fresh, feel-good bowl full of the good stuff.</p>
+    <div class="food-meta" style="font-weight:700;color:var(--ink)"><span id="detail-time">20 min</span><span id="detail-calories">420 kcal</span><span>18g protein</span></div>
+    <h3>What you'll need <span class="tiny" style="float:right">1 serving</span></h3>
+    <div id="ingredients"></div>
+    <h3>Make something good</h3>
+    <div class="step"><b>1</b><p>Prepare your ingredients and arrange them in a bowl.</p></div>
+    <div class="step"><b>2</b><p>Add your dressing, toss gently and enjoy.</p></div>
+    <button class="primary" style="margin-top:16px" onclick="saveRecipe(this)">♡ &nbsp; Save to my recipes</button>
+    <p class="center-note">Nutrition is approximate per serving.</p>
+  </div>
+</div>
+
+<script>
+let waterCount=3, currentFilter='all';
+function showScreen(id,btn){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function addWater(){
+ if(waterCount<8)waterCount++;
+ document.getElementById('water-label').textContent=waterCount+' / 8 glasses';
+ document.querySelectorAll('#glasses .glass').forEach((g,i)=>g.classList.toggle('empty',i>=waterCount));
+}
+let running=false;
+function toggleWorkout(){
+ running=!running;
+ const b=document.getElementById('workout-button');
+ b.textContent=running?'Ⅱ  Pause session':'▶  Let’s get moving';
+ b.style.background=running?'linear-gradient(110deg,#52785a,#72956c)':'';
+}
+const recipes={
+ green:{title:'Green goddess bowl',category:'PLANT POWERED',description:'A fresh, feel-good bowl full of the good stuff.',time:'20 min',cal:'420 kcal',img:'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1000&q=85',items:['Cooked quinoa — ½ cup','Chickpeas, rinsed — ½ cup','Avocado — ¼','Mixed greens & cucumber — 1 cup','Lemon-tahini dressing — 1 tbsp']},
+ oats:{title:'Berry overnight oats',category:'BREAKFAST',description:'Creamy oats topped with berries for an easy morning.',time:'5 min',cal:'310 kcal',img:'https://images.unsplash.com/photo-1517673132405-a56a62b18caf?auto=format&fit=crop&w=1000&q=85',items:['Rolled oats — ½ cup','Milk of choice — ½ cup','Greek yogurt — ¼ cup','Mixed berries — ½ cup','Chia seeds — 1 tsp']},
+ salmon:{title:'Lemon salmon plate',category:'DINNER',description:'A bright, satisfying plate with salmon and fresh greens.',time:'25 min',cal:'480 kcal',img:'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=1000&q=85',items:['Salmon fillet — 1','Cooked rice — ½ cup','Broccoli — 1 cup','Lemon — ½','Olive oil — 1 tsp']}
+};
+function openRecipe(key){
+ const r=recipes[key]||recipes.green;
+ document.getElementById('detail-image').src=r.img;document.getElementById('detail-title').textContent=r.title;
+ document.getElementById('detail-category').textContent=r.category;document.getElementById('detail-description').textContent=r.description;
+ document.getElementById('detail-time').textContent=r.time;document.getElementById('detail-calories').textContent=r.cal;
+ document.getElementById('ingredients').innerHTML=r.items.map(x=>`<label class="ingredient"><input type="checkbox"><span>${x}</span></label>`).join('');
+ document.getElementById('recipe-overlay').classList.add('open');document.body.style.overflow='hidden';
+}
+function closeRecipe(){document.getElementById('recipe-overlay').classList.remove('open');document.body.style.overflow=''}
+function saveRecipe(btn){btn.textContent=btn.textContent.includes('Saved')?'♡  Save to my recipes':'✓  Saved to my recipes';}
+function chooseFilter(btn,filter){
+ currentFilter=filter;document.querySelectorAll('#filters button').forEach(b=>b.classList.remove('selected'));btn.classList.add('selected');filterRecipes();
+}
+function filterRecipes(){
+ const q=(document.getElementById('recipe-search').value||'').toLowerCase();
+ document.querySelectorAll('#food-list .food-item').forEach(item=>{
+  const matchesCategory=currentFilter==='all'||item.dataset.category===currentFilter;
+  const matchesText=item.dataset.name.toLowerCase().includes(q);
+  item.style.display=matchesCategory&&matchesText?'flex':'none';
+ });
+}
+</script>
+</body>
+</html>
